@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OneAppetite REST Assured Suite" verbose="1" parallel="false"
+       preserve-order="true">
+
+    <listeners>
+        <listener class-name="com.oneappetite.tests.utils.ExtentTestListener"/>
+    </listeners>
+
+    <!--
+        Order is load-bearing: each class writes to TestContext for the next.
+        1. location  — discovers cityId / campusId / buildingId
+        2. auth      — registers fresh employee + vendor + admin against that building
+        3. users     — exercises profile + locations on the new accounts
+        4. vendors   — lists/filter vendors in the building (our vendor appears)
+        5. menu      — creates a menu item under the new vendor
+        6. wallet    — checks balance and tops it up for the new employee
+        7. cart      — adds → reduces → views → places the order
+        8. orders    — vendor sees that order, status update
+        9. notifications — top-up + status change have produced events
+       10. admin     — list, toggle, self-toggle rejection
+    -->
+
+    <test name="01-location"      preserve-order="true">
+        <classes><class name="com.oneappetite.tests.location.LocationTests"/></classes>
+    </test>
+    <test name="02-auth"          preserve-order="true">
+        <classes><class name="com.oneappetite.tests.auth.AuthTests"/></classes>
+    </test>
+    <test name="03-users"         preserve-order="true">
+        <classes><class name="com.oneappetite.tests.users.UsersTests"/></classes>
+    </test>
+    <test name="04-vendors"       preserve-order="true">
+        <classes><class name="com.oneappetite.tests.vendors.VendorsTests"/></classes>
+    </test>
+    <test name="05-menu"          preserve-order="true">
+        <classes><class name="com.oneappetite.tests.menu.MenuTests"/></classes>
+    </test>
+    <test name="06-wallet"        preserve-order="true">
+        <classes><class name="com.oneappetite.tests.wallet.WalletTests"/></classes>
+    </test>
+    <test name="07-cart"          preserve-order="true">
+        <classes><class name="com.oneappetite.tests.cart.CartTests"/></classes>
+    </test>
+    <test name="08-orders"        preserve-order="true">
+        <classes><class name="com.oneappetite.tests.orders.OrdersTests"/></classes>
+    </test>
+    <test name="09-notifications" preserve-order="true">
+        <classes><class name="com.oneappetite.tests.notifications.NotificationsTests"/></classes>
+    </test>
+    <test name="10-admin"         preserve-order="true">
+        <classes><class name="com.oneappetite.tests.admin.AdminTests"/></classes>
+    </test>
+</suite>
